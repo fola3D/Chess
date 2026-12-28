@@ -1,3 +1,0 @@
-import checkers
-import parts
-
