@@ -27,7 +27,7 @@ def get_piece(x, y):
         return None
 
 
-def make_piece(x, y, side="white", piece_type=parts.Pawn):
+def make_piece(x, y, side="White", piece_type=parts.Pawn):
     board[y][x] = piece_type(x, y, side)
 
 
