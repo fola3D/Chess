@@ -13,6 +13,8 @@ board = [
 
 MAX_X_AND_Y_VALUE = 7
 
+
+
 def make_normal_chess_game():
     pass
 

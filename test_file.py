@@ -1,6 +1,4 @@
-lazy import checkers
-lazy import chessboard
-lazy import parts
+lazy import checkers, chessboard, parts
 
 
 # TODO: all the for loops are very similar, make a function?
@@ -84,14 +82,62 @@ def test_sev():  # queen takes twice
     pawn_two_y = 6
     chessboard.make_piece(queen_x, queen_y, "White", parts.Queen)
     chessboard.make_piece(pawn_one_x, pawn_one_y, "Black")
-    #chessboard.make_piece(pawn_two_x, pawn_two_y, "Black")
+    chessboard.make_piece(pawn_two_x, pawn_two_y, "Black")
 
     print(chessboard.get_piece(queen_x, queen_y).move(pawn_one_x, pawn_one_y))
-    #print(chessboard.get_piece(pawn_one_x, pawn_one_y).move(pawn_two_x, pawn_two_y))
+    print(chessboard.get_piece(pawn_one_x, pawn_one_y).move(pawn_two_x, pawn_two_y))
     #
     print(chessboard.get_piece(queen_x, queen_y))
     print(chessboard.get_piece(pawn_one_x, pawn_one_y))
-    #print(chessboard.get_piece(pawn_two_x, pawn_two_y))
-    print(chessboard.board)
+    print(chessboard.get_piece(pawn_two_x, pawn_two_y))
+    #print(chessboard.board)
 
-test_sev()
+
+def test_8():  # Pawn moves up 2, up 1, then gets denied from going up 2 again
+    pawn_x = 0
+    pawn_y = 1
+    chessboard.make_piece(pawn_x, pawn_y, "White")
+    print(chessboard.get_piece(pawn_x, pawn_y).move(pawn_x, pawn_y + 2))
+    pawn_y += 2
+    print(chessboard.get_piece(pawn_x, pawn_y).move(pawn_x, pawn_y + 1))
+    pawn_y += 1
+    print(chessboard.get_piece(pawn_x, pawn_y).move(pawn_x, pawn_y + 2))
+
+
+def test_9():  #Pawn kills two other pawns
+    pawn_one_x = 0
+    pawn_one_y = 1
+    pawn_two_x = 1
+    pawn_two_y = 2
+    pawn_3_x = 0
+    pawn_3_y = 3
+    chessboard.make_piece(pawn_one_x, pawn_one_y, "White")
+    chessboard.make_piece(pawn_two_x, pawn_two_y, "Black")
+    chessboard.make_piece(pawn_3_x, pawn_3_y, "Black")
+    print(chessboard.get_piece(pawn_one_x, pawn_one_y).move(pawn_two_x, pawn_two_y))
+    print(chessboard.get_piece(pawn_two_x, pawn_two_y).move(pawn_3_x, pawn_3_y))
+
+
+def EN_PASSSSANNTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT():
+    pawn_one_x = 3
+    pawn_one_y = 4
+    pawn_two_x = 4
+    pawn_two_y = 6
+    chessboard.make_piece(pawn_one_x, pawn_one_y, "White")
+    chessboard.make_piece(pawn_two_x, pawn_two_y, "Black")
+    print(chessboard.get_piece(pawn_two_x, pawn_two_y).move(pawn_two_x, pawn_two_y - 2))
+    pawn_two_y -= 2
+    print(chessboard.get_piece(pawn_one_x, pawn_one_y).move(pawn_one_x+1, pawn_one_y + 1))
+
+def test_11(): #another en passant
+    pawn_one_x = 4
+    pawn_one_y = 4
+    pawn_two_x = 3
+    pawn_two_y = 6
+    chessboard.make_piece(pawn_one_x, pawn_one_y, "White")
+    chessboard.make_piece(pawn_two_x, pawn_two_y, "Black")
+    print(chessboard.get_piece(pawn_two_x, pawn_two_y).move(pawn_two_x, pawn_two_y - 2))
+    print(chessboard.get_piece(pawn_one_x, pawn_one_y).move(pawn_one_x-1, pawn_one_y + 1))
+
+def test_12(): #knight movement
+    pass
