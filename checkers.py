@@ -66,7 +66,7 @@ def find_direction(old_x, old_y, new_x, new_y):
             vert_move = "up"
         else:  # down
             vert_move = "down"
-        return {"line":"diagon","hort_direct":hort_move, "vert_direct":hort_move}
+        return {"line":"diagon","hort_direct":hort_move, "vert_direct":vert_move}
 
 
 def check_blocks_hort(old_x, new_x, y, direction):

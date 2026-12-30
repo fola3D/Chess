@@ -79,13 +79,11 @@ class Knight(Piece): #TODO: finsh knight movement. also a bunch of these pieces 
         direction = checkers.find_direction(self.x, self.y, new_x, new_y)
         square = chessboard.get_piece(new_x, new_y)
         if direction["line"] == "diagon":
-            first_move_goes_by = 3
-            second_move_goes_by = 1
-            if direction["hort_direct"] == "left":
-                first_move_goes_by = -3
-            if direction["vert_direct"] == "down":
-                second_move_goes_by = -1
+            first_move_goes_by = -2 if direction["hort_direct"] == "left" else 2
+            second_move_goes_by = -1 if direction["vert_direct"] == "down" else 1
             where_hort_is_first = (self.x + first_move_goes_by, self.y + second_move_goes_by) == (new_x, new_y)
+            first_move_goes_by = -1 if direction["vert_direct"] == "down" else 1
+            second_move_goes_by = -2 if direction["hort_direct"] == "left" else 2
             where_vert_is_first = (self.x + second_move_goes_by, self.y + first_move_goes_by) == (new_x, new_y)
             if where_hort_is_first or where_vert_is_first:
                 if square is not None and square.side != self.side:
